@@ -1,17 +1,14 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.natamus.extendedcreativeinventory.forge.mixin",
+  "package": "com.serilum.extendedcreativeinventory.mixin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "extendedcreativeinventory_forge.refmap.json",
   "mixins": [
-
+  	"CreativeModeTabsMixin"
   ],
   "client": [
-  
   ],
   "server": [
-
   ],
   "injectors": {
     "defaultRequire": 1

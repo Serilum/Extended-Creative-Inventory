@@ -3,8 +3,8 @@ subprojects {
     apply plugin: 'java'
     
     java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-    java.withSourcesJar()
-    java.withJavadocJar()
+    //java.withSourcesJar()
+    //java.withJavadocJar()
     
     tasks.withType(Javadoc) {
         options.addStringOption('Xdoclint:none', '-quiet')
@@ -39,11 +39,6 @@ subprojects {
         maven {
             name = 'BlameJared Maven (CrT / Bookshelf)'
             url = 'https://maven.blamejared.com'
-        }
-
-        maven {
-            name = "Serilum Maven"
-            url = "https://github.com/ricksouth/serilum-forge-maven/raw/maven/"
         }
     }
     

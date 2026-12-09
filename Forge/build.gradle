@@ -5,9 +5,12 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '[6.0,6.2)', changing: true
         classpath 'org.spongepowered:mixingradle:0.7.+' // mixin
     }
+}
+plugins {
+    id 'com.serilum.tether'
 }
 apply plugin: 'java'
 apply plugin: 'net.minecraftforge.gradle'
@@ -23,7 +26,7 @@ minecraft {
     runs {
         client {
             workingDirectory project.file('run')
-            arg "-mixin.config=extendedcreativeinventory_forge.mixins.json" // mixin
+            arg "-mixin.config=extendedcreativeinventory.mixins.json" // mixin
 
             ideaModule "${rootProject.name}.${project.name}.main"
             taskName 'Client'
@@ -39,7 +42,7 @@ minecraft {
 
         server {
             workingDirectory project.file('run')
-            arg "-mixin.config=extendedcreativeinventory_forge.mixins.json" // mixin
+            arg "-mixin.config=extendedcreativeinventory.mixins.json" // mixin
 
             ideaModule "${rootProject.name}.${project.name}.main"
             taskName 'Server'
@@ -55,7 +58,7 @@ minecraft {
 
         data {
             workingDirectory project.file('run')
-            arg "-mixin.config=extendedcreativeinventory_forge.mixins.json" // mixin
+            arg "-mixin.config=extendedcreativeinventory.mixins.json" // mixin
 
             ideaModule "${rootProject.name}.${project.name}.main"
             args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
@@ -76,18 +79,14 @@ sourceSets.main.resources.srcDir 'src/generated/resources'
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    annotationProcessor 'org.spongepowered:mixin:0.8.4:processor' // mixin
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor' // mixin
 
     compileOnly project(":Common")
-
-    runtimeOnly fg.deobf("com.natamus.collective-ml:collective-forge:${minecraft_version}-${collective_version}")
-    compileOnly fg.deobf("com.natamus.collective-ml:collective-forge:${minecraft_version}-${collective_version}")
-    compileOnly fg.deobf("com.natamus.collective-ml:collective:${minecraft_version}-${collective_version}")
 }
 
 mixin { // mixin
-    add sourceSets.main, "extendedcreativeinventory_forge.refmap.json" // mixin
-    config 'extendedcreativeinventory_forge.mixins.json' // mixin
+    add sourceSets.main, "extendedcreativeinventory.refmap.json" // mixin
+    config 'extendedcreativeinventory.mixins.json' // mixin
     
     debug.verbose = true // mixin
     debug.export = true // mixin
@@ -116,11 +115,5 @@ publishing {
         maven {
             url "file://" + System.getenv("local_maven")
         }
-    }
-}
-
-repositories {
-    maven {
-        url = "https://github.com/ricksouth/serilum-forge-maven/raw/maven/"
     }
 }
