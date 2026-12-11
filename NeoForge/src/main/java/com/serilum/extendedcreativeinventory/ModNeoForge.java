@@ -1,7 +1,7 @@
 package com.serilum.extendedcreativeinventory;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.extendedcreativeinventory.util.Reference;
 import com.serilum.extendedcreativeinventory.util.Util;
 import net.minecraft.core.registries.Registries;
